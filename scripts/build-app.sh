@@ -41,7 +41,8 @@ cp .build/icon/AppIcon.icns "$APP/Contents/Resources/"
 cp LICENSE THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/"
 # Ícone do Blackmagic Camera no guia da busca (ver Trademarks em THIRD_PARTY_NOTICES.md).
 cp assets/blackmagic-camera.png "$APP/Contents/Resources/"
-# Traduções: português é a base (chaves no código); en.lproj traduz para inglês.
+# Traduções: português é a base (chaves no código); en.lproj traduz para inglês e fr.lproj para francês.
+# CFBundleDevelopmentRegion é o idioma de reserva: inglês quando o Mac não usa nenhum dos três.
 cp -R Localization/*.lproj "$APP/Contents/Resources/"
 
 # Bibliotecas para dentro do pacote; build-deps.sh já as deixou com nomes @rpath.
@@ -66,11 +67,12 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleExecutable</key><string>bmonitor</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleDevelopmentRegion</key><string>pt-BR</string>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>CFBundleLocalizations</key>
     <array>
         <string>en</string>
         <string>pt-BR</string>
+        <string>fr</string>
     </array>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>
     <key>CFBundleVersion</key><string>$BUILD</string>
@@ -78,9 +80,9 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>LSApplicationCategoryType</key><string>public.app-category.video</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>O bmonitor procura o iPhone com o Blackmagic Camera na rede local para mostrar o vídeo e controlar a câmera.</string>
+    <string>bmonitor looks for the iPhone running Blackmagic Camera on your local network to show its video and control the camera.</string>
     <key>NSSpeechRecognitionUsageDescription</key>
-    <string>O bmonitor reconhece a fala no áudio da câmera, no próprio Mac, para marcar onde você está no roteiro.</string>
+    <string>bmonitor recognizes speech in the camera's audio, on the Mac itself, to mark where you are in the script.</string>
     <key>SUFeedURL</key><string>$FEED_URL</string>
     <key>SUPublicEDKey</key><string>$SPARKLE_PUBLIC_KEY</string>
     <key>SUEnableAutomaticChecks</key><true/>
