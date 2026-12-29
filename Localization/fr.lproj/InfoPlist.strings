@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "bmonitor recherche l’iPhone qui utilise Blackmagic Camera sur votre réseau local pour afficher sa vidéo et contrôler la caméra.";
+"NSSpeechRecognitionUsageDescription" = "bmonitor reconnaît la voix dans le son de la caméra, directement sur le Mac, pour repérer où vous en êtes dans le script.";
